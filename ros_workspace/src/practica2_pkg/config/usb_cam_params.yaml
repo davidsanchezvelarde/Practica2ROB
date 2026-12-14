@@ -1,0 +1,10 @@
+# Parámetros del nodo usb_cam.
+/**:
+  ros__parameters:
+    image_width: 640
+    image_height: 480
+    pixel_format: "mjpeg2rgb"
+    framerate: 30.0
+    frame_id: "camera"
+    
+    camera_name: "narrow_stereo"

@@ -28,6 +28,8 @@ services:
       - RESOLUTION=1920x1080x24
       - NOVNC_PORT=6081
       - VNC_PORT=5901
+    devices:
+      - /dev/video0:/dev/video0
   # Perfiles opcionales solo para los PCs del laboratorio (Linux con X11)
   local_laboratorio_gpu:
     image: mucsi_26_27_local_laboratorio_gpu
