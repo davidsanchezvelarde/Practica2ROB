@@ -32,6 +32,7 @@ setup(
     entry_points={
         'console_scripts': [
             'ingestor_imagenes = practica2_pkg.ingestor_imagenes:main',
+            'corrector_imagen = practica2_pkg.corrector_imagen:main',
         ],
     },
 )

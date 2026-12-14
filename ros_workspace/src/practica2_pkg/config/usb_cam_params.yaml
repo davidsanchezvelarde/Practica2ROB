@@ -1,4 +1,7 @@
 # Parámetros del nodo usb_cam.
+#
+# La resolución debe ser la misma con la que se hizo la calibración
+# (config/ost.yaml): K y D solo son válidas para ese tamaño de imagen.
 /**:
   ros__parameters:
     image_width: 640
@@ -8,3 +11,6 @@
     frame_id: "camera"
     
     camera_name: "narrow_stereo"
+
+    # Calibración que usb_cam publica en /camera_info junto con cada imagen.
+    camera_info_url: "package://practica2_pkg/config/ost.yaml"

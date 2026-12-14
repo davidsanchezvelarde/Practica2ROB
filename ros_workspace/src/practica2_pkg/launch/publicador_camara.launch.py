@@ -1,14 +1,18 @@
 """
-Launch de la cámara y la ingesta (Parte 1, puntos 1 y 2).
+Launch de la cámara, la ingesta y la corrección (Parte 1, puntos 1, 2 y 4).
 
-Arranca dos nodos:
+Arranca tres nodos:
 
 * ``usb_cam_node_exe`` (paquete ``usb_cam``): abre la webcam con V4L2 y
-  publica cada fotograma como ``sensor_msgs/Image`` en ``/image_raw``. Su
-  configuración está en ``config/usb_cam_params.yaml``.
+  publica cada fotograma como ``sensor_msgs/Image`` en ``/image_raw`` y la
+  calibración de ``config/ost.yaml`` en ``/camera_info``. Su configuración
+  está en ``config/usb_cam_params.yaml``.
 * ``ingestor_imagenes`` (este paquete): se suscribe a ``/image_raw`` y guarda
   10 imágenes distintas entre sí. Al terminar se cierra, pero la cámara sigue
   publicando.
+* ``corrector_imagen`` (este paquete): corrige la distorsión de
+  ``/image_raw`` con la calibración de ``/camera_info`` y publica el
+  resultado en ``/image_rect``.
 
 Uso::
 
@@ -69,8 +73,16 @@ def generate_launch_description() -> LaunchDescription:
         output='screen',
     )
 
+    corrector_node = Node(
+        package=PAQUETE,
+        executable='corrector_imagen',
+        name='corrector_imagen',
+        output='screen',
+    )
+
     return LaunchDescription([
         video_device_arg,
         camara_node,
         ingestor_node,
+        corrector_node,
     ])
